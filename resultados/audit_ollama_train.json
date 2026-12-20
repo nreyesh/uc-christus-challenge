@@ -1,0 +1,562 @@
+[
+  {
+    "derivacion_id": "DER-004",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 634,
+    "output_tokens": 62,
+    "estimated_cost_usd": 0.0003452
+  },
+  {
+    "derivacion_id": "DER-006",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 625,
+    "output_tokens": 70,
+    "estimated_cost_usd": 0.0003625
+  },
+  {
+    "derivacion_id": "DER-007",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 639,
+    "output_tokens": 74,
+    "estimated_cost_usd": 0.0003767
+  },
+  {
+    "derivacion_id": "DER-014",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 1
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 653,
+    "output_tokens": 66,
+    "estimated_cost_usd": 0.0003609
+  },
+  {
+    "derivacion_id": "DER-015",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 1,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 628,
+    "output_tokens": 72,
+    "estimated_cost_usd": 0.0003684
+  },
+  {
+    "derivacion_id": "DER-018",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 1,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 628,
+    "output_tokens": 71,
+    "estimated_cost_usd": 0.0003659
+  },
+  {
+    "derivacion_id": "DER-021",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 622,
+    "output_tokens": 63,
+    "estimated_cost_usd": 0.0003441
+  },
+  {
+    "derivacion_id": "DER-024",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 653,
+    "output_tokens": 69,
+    "estimated_cost_usd": 0.0003684
+  },
+  {
+    "derivacion_id": "DER-027",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 636,
+    "output_tokens": 69,
+    "estimated_cost_usd": 0.0003633
+  },
+  {
+    "derivacion_id": "DER-028",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 636,
+    "output_tokens": 66,
+    "estimated_cost_usd": 0.0003558
+  },
+  {
+    "derivacion_id": "DER-033",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 626,
+    "output_tokens": 66,
+    "estimated_cost_usd": 0.0003528
+  },
+  {
+    "derivacion_id": "DER-036",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 1,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 658,
+    "output_tokens": 75,
+    "estimated_cost_usd": 0.0003849
+  },
+  {
+    "derivacion_id": "DER-038",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 648,
+    "output_tokens": 77,
+    "estimated_cost_usd": 0.0003869
+  },
+  {
+    "derivacion_id": "DER-040",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 660,
+    "output_tokens": 77,
+    "estimated_cost_usd": 0.0003905
+  },
+  {
+    "derivacion_id": "DER-042",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 1
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 667,
+    "output_tokens": 67,
+    "estimated_cost_usd": 0.0003676
+  },
+  {
+    "derivacion_id": "DER-046",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 614,
+    "output_tokens": 62,
+    "estimated_cost_usd": 0.0003392
+  },
+  {
+    "derivacion_id": "DER-047",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 611,
+    "output_tokens": 63,
+    "estimated_cost_usd": 0.0003408
+  },
+  {
+    "derivacion_id": "DER-050",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 607,
+    "output_tokens": 73,
+    "estimated_cost_usd": 0.0003646
+  },
+  {
+    "derivacion_id": "DER-052",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 634,
+    "output_tokens": 64,
+    "estimated_cost_usd": 0.0003502
+  },
+  {
+    "derivacion_id": "DER-057",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 628,
+    "output_tokens": 63,
+    "estimated_cost_usd": 0.0003459
+  },
+  {
+    "derivacion_id": "DER-058",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 618,
+    "output_tokens": 68,
+    "estimated_cost_usd": 0.0003554
+  },
+  {
+    "derivacion_id": "DER-059",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 621,
+    "output_tokens": 66,
+    "estimated_cost_usd": 0.0003513
+  },
+  {
+    "derivacion_id": "DER-060",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 639,
+    "output_tokens": 74,
+    "estimated_cost_usd": 0.0003767
+  },
+  {
+    "derivacion_id": "DER-065",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 634,
+    "output_tokens": 66,
+    "estimated_cost_usd": 0.0003552
+  },
+  {
+    "derivacion_id": "DER-074",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 656,
+    "output_tokens": 69,
+    "estimated_cost_usd": 0.0003693
+  },
+  {
+    "derivacion_id": "DER-081",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 628,
+    "output_tokens": 71,
+    "estimated_cost_usd": 0.0003659
+  },
+  {
+    "derivacion_id": "DER-082",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 617,
+    "output_tokens": 67,
+    "estimated_cost_usd": 0.0003526
+  },
+  {
+    "derivacion_id": "DER-085",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 619,
+    "output_tokens": 69,
+    "estimated_cost_usd": 0.0003582
+  },
+  {
+    "derivacion_id": "DER-087",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 627,
+    "output_tokens": 72,
+    "estimated_cost_usd": 0.0003681
+  },
+  {
+    "derivacion_id": "DER-089",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 642,
+    "output_tokens": 74,
+    "estimated_cost_usd": 0.0003776
+  },
+  {
+    "derivacion_id": "DER-096",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 1,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 620,
+    "output_tokens": 71,
+    "estimated_cost_usd": 0.0003635
+  },
+  {
+    "derivacion_id": "DER-100",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 1
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 647,
+    "output_tokens": 70,
+    "estimated_cost_usd": 0.0003691
+  },
+  {
+    "derivacion_id": "DER-103",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 1
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 648,
+    "output_tokens": 67,
+    "estimated_cost_usd": 0.0003619
+  },
+  {
+    "derivacion_id": "DER-106",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 625,
+    "output_tokens": 57,
+    "estimated_cost_usd": 0.00033
+  },
+  {
+    "derivacion_id": "DER-109",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 628,
+    "output_tokens": 67,
+    "estimated_cost_usd": 0.0003559
+  },
+  {
+    "derivacion_id": "DER-113",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 627,
+    "output_tokens": 70,
+    "estimated_cost_usd": 0.0003631
+  },
+  {
+    "derivacion_id": "DER-114",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 1
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 640,
+    "output_tokens": 67,
+    "estimated_cost_usd": 0.0003595
+  },
+  {
+    "derivacion_id": "DER-117",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 626,
+    "output_tokens": 68,
+    "estimated_cost_usd": 0.0003578
+  },
+  {
+    "derivacion_id": "DER-119",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 1,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 656,
+    "output_tokens": 65,
+    "estimated_cost_usd": 0.0003593
+  },
+  {
+    "derivacion_id": "DER-120",
+    "provider_used": "ollama",
+    "redacted_counts": {
+      "email": 0,
+      "rut": 0,
+      "phone": 0
+    },
+    "guardrail_triggered": false,
+    "guardrail_reasons": [],
+    "input_tokens": 628,
+    "output_tokens": 76,
+    "estimated_cost_usd": 0.0003784
+  }
+]

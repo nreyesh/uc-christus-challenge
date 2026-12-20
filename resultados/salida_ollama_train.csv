@@ -1,0 +1,41 @@
+derivacion_id,especialidad,urgencia,explicacion,confianza
+DER-004,Traumatología,Regular,Control posoperatorio rutinario sin dolor ni complicaciones; no hay signos de alarma.,0.9500
+DER-006,Gastroenterología,Urgente,Vómitos con sangre y dolor abdominal intenso desde anoche indican riesgo de hemorragia digestiva grave.,0.9500
+DER-007,Gastroenterología,Preferente,"Dificultad progresiva para tragar sólidos durante seis semanas indica disfagia, un síntoma de alarma que requiere evaluación especializada.",0.9200
+DER-014,Dermatología,Regular,Verrugas en manos sin dolor ni sangrado; paciente estable con red de apoyo y horario disponible.,0.9500
+DER-015,Traumatología,Urgente,"Fractura expuesta de tibia con sangrado y deformidad visible, que requiere atención inmediata para evitar complicaciones graves.",0.9500
+DER-018,Otra,Regular,"La derivación es para rinitis alérgica estacional, una condición crónica estable sin signos de alarma ni riesgo vital.",0.9500
+DER-021,Salud mental,Regular,Paciente en control estable de depresión con tratamiento y sin cambios recientes ni síntomas de alarma.,0.9500
+DER-024,Traumatología,Preferente,Dolor de rodilla con bloqueo al caminar tras torsión y resonancia que sugiere lesión de menisco.,0.9200
+DER-027,Gastroenterología,Urgente,"Deposiciones negras sugieren sangrado digestivo activo, un signo de riesgo vital que requiere evaluación inmediata.",0.9200
+DER-028,Salud mental,Regular,"La persona refiere estrés laboral leve sin ideas de suicidio ni plan, aceptando derivación para manejo técnico.",0.9500
+DER-033,Dermatología,Regular,Control de dermatitis atópica estable sin brotes recientes; paciente asiste a controles habituales.,0.9500
+DER-036,Otra,Regular,"El paciente presenta bocio con dificultad leve para tragar y crecimiento reciente, sin signos de alarma grave. Se deriva a endocrinología según criterio de red.",0.9200
+DER-038,Otra,Regular,"La derivación es a otorrinolaringología por pérdida auditiva progresiva y zumbido, sin signos de alarma como vértigo o disfasia.",0.9200
+DER-040,Cardiología,Urgente,"Dolor torácico opresivo en reposo de 2 horas con sudoración y náuseas, síntomas de infarto agudo.",0.9500
+DER-042,Dermatología,Preferente,Psoriasis extensa no respondida a tratamiento tópico que afecta las manos y limita el trabajo.,0.9200
+DER-046,Cardiología,Regular,Soplo cardíaco nuevo sin síntomas; ecocardiograma solicitado en control estable.,0.9200
+DER-047,Dermatología,Regular,El paciente solicita evaluación para tratamiento de acné leve sin signos de alarma ni complicaciones.,0.9500
+DER-050,Salud mental,Urgente,"El texto menciona explícitamente 'ideas de quitarse la vida con un plan definido', lo que constituye un riesgo vital inmediato.",0.9500
+DER-052,Otra,Regular,Paciente en control estable con colesterol elevado y sin síntomas; derivación rutinaria según indicaciones generales.,0.9500
+DER-057,Otra,Regular,Control de rutina por antecedente familiar sin síntomas de alarma como dolor de pecho ni falta de aire.,0.9500
+DER-058,Gastroenterología,Regular,Reflujo ocasional mejorado con dieta y sin alarmas como vómitos o pérdida de peso.,0.9200
+DER-059,Otra,Regular,Paciente con hipertensión bien controlada sin síntomas de alarma; consulta para control anual y registro antropométrico.,0.9500
+DER-060,Dermatología,Urgente,"Erupción extensa con fiebre alta y ampollas en mucosas que empeora, riesgo de compromiso sistémico.",0.9200
+DER-065,Otra,Preferente,"Dolor de hombro persistente sin mejoría tras seis semanas de tratamiento, limitando la vida diaria.",0.9200
+DER-074,Traumatología,Regular,Dolor crónico de talón sin signos vitales alterados ni complicaciones agudas; requiere evaluación de plantillas.,0.9200
+DER-081,Otra,Regular,Molestia leve de codo que mejora con reposo; no hay signos vitales alterados ni riesgo vital según la derivación.,0.9500
+DER-082,Cardiología,Urgente,Desmayo súbito con palpitaciones en paciente con antecedente de infarto hace un año.,0.9500
+DER-085,Salud mental,Preferente,"Crisis de angustia semanal con temor a salir de casa, sin riesgo vital inmediato pero limitante.",0.9200
+DER-087,Gastroenterología,Preferente,Baja de peso de 4 kg en dos meses sin sangrado indica pérdida involuntaria significativa que requiere evaluación especializada.,0.9200
+DER-089,Traumatología,Urgente,"Pérdida de fuerza en piernas y retención urinaria sugieren compromiso medular, un signo de riesgo vital que requiere evaluación inmediata.",0.9200
+DER-096,Otra,Preferente,Dolor lumbar con irradiación de 5 semanas sin déficit neurológico requiere valoración por neurología u ortopedia.,0.9200
+DER-100,Cardiología,Preferente,"Palpitaciones frecuentes desde tres semanas con extrasístoles en ECG, sin desmayos ni riesgo vital inmediato.",0.9200
+DER-103,Salud mental,Preferente,"Ánimo bajo y dificultad laboral de dos meses sin ideas suicidas, pero con impacto funcional significativo.",0.9200
+DER-106,Otra,Regular,Solicitud de certificado sin síntomas ni alteraciones en exámenes recientes.,0.9500
+DER-109,Dermatología,Preferente,"Lunar con cambio de color y bordes, signos de alarma que requieren evaluación dermatológica específica.",0.9200
+DER-113,Gastroenterología,Regular,Solicita colonoscopía de tamizaje a los 50 años sin síntomas ni alteraciones en el control.,0.9500
+DER-114,Otra,Regular,El paciente solicita control de miopía; no hay síntomas alarmantes ni signos vitales alterados en el texto.,0.9500
+DER-117,Gastroenterología,Regular,"Paciente estable con colon irritable controlado, sin sangrado ni síntomas alarmantes, solo para seguimiento habitual.",0.9500
+DER-119,Traumatología,Regular,Esguince de tobillo sin deformidad que mejora y camina con apoyo hace dos semanas.,0.9200
+DER-120,Cardiología,Preferente,"Hipertensión no controlada con cifras de 170/100 mmHg tras dos fármacos, sin riesgo vital inmediato.",0.9200

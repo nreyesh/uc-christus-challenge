@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uc-christus-challenge"
+version = "0.1.0"
+description = "Clasificador y priorizador de derivaciones clínicas con privacidad y respaldo automático."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "ollama>=0.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+triage-ai = "triage_ai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["triage_ai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

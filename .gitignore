@@ -1,0 +1,12 @@
+# Secretos y entorno local
+.env
+.venv/
+
+# Python y cachés
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
