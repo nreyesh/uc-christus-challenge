@@ -7,7 +7,7 @@
 **Status:** done
 
 - [x] El contrato de clasificación acepta opcionalmente el rango etario del paciente sin acoplarse al formato CSV, y existen modelos de dominio para representar una derivación de entrada y una entrada de auditoría.
-- [x] La configuración del proyecto y el archivo de ejemplo de variables de entorno están sincronizados con el mismo modelo Gemini por defecto e incluyen el intervalo mínimo configurable entre llamadas al *free tier*.
+- [x] La configuración del proyecto y el archivo de ejemplo de variables de entorno están sincronizados con los valores por defecto del proveedor local (Ollama) y los parámetros de seguridad.
 - [x] El repositorio ignora secretos locales, entornos virtuales y artefactos generados (`.env`, entornos virtuales, cachés y CSV de salida).
 - [x] Las pruebas automatizadas de CA2 verifican sobre las 10 derivaciones con PII del dataset que ningún correo, RUT (incluyendo los de dígito verificador inválido) ni teléfono sobrevive tras la anonimización local, manteniendo intencionalmente sin enmascarar los nombres propios según decisión del proyecto.
 - [x] Todas las pruebas, el linter y el chequeo de formato pasan completamente offline.

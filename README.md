@@ -5,10 +5,19 @@
 1. **Arquitectura elegida y modelo de priorización**
    - Se construyó un flujo modular de 4 etapas en Python que opera **100 % en local** (costo real `$0`, sin enviar textos clínicos a servicios externos):
      - **Etapa 1 — Lectura del CSV:** carga cada derivación (texto libre + rango de edad).
-     - **Etapa 2 — Filtro de privacidad:** oculta localmente correos, RUT y teléfonos antes de que el texto llegue al modelo.
+     - **Etapa 2 — Filtro de privacidad:** oculta localmente y de forma determinista (expresiones regulares, sin IA) correos (`[EMAIL]`), RUT (`[RUT]`) y teléfonos (`[TELEFONO]`) antes de que el texto llegue al modelo, bajo cuatro supuestos:
+       - *Orden de reemplazo:* los correos se ocultan primero para evitar que los patrones numéricos corten parte de un email.
+       - *RUT por formato, sin dígito verificador:* no se valida módulo 11 porque los datos de prueba traen DV inválidos a propósito. Con etiqueta (`RUT`/`RUN`) se acepta incluso sin guion; sin etiqueta se exige guion para no alterar cifras clínicas.
+       - *Teléfonos chilenos:* se detectan tras una palabra clave (`fono`, `teléfono`, `cel`, `contacto`, `whatsapp`) o por formato local (`+56`, celular `9 XXXX XXXX`, fijo `(2) 2XXX XXXX`).
+       - *Nombres propios intactos y doble chequeo:* no se ocultan nombres propios para no borrar términos médicos o síndromes, y el mismo filtro vuelve a revisar la explicación antes de exportar.
      - **Etapa 3 — Clasificación con plan de respaldo:** `qwen3.5:4b` en Ollama propone especialidad, urgencia, explicación y confianza. Si Ollama está apagado, tarda más de `60 s` o responde un formato inválido, el sistema no se detiene: usa una **regla simple de palabras clave (sin IA)** como plan de emergencia. Como `salida.csv` solo admite 5 columnas fijas, esas filas se identifican escribiendo la marca **`[Respaldo]` al inicio de la columna `explicacion`** (p. ej. `"[Respaldo] Regla por palabras clave: se menciona 'dolor de pecho' en la derivación."`) y `"provider_used": "rules"` en `audit.json`. Así, quien revisa sabe qué propuestas hizo la IA y cuáles la regla de contingencia.
-     - **Etapa 4 — Red de seguridad y exportación:** revisa cada propuesta (alarmas clínicas, baja confianza, límite de 30 palabras, datos personales) y guarda `salida.csv` más `audit.json` por separado.
-   - *Modelo de priorización y supuestos:* se diseñó bajo riesgo clínico asimétrico (dejar un caso `Urgente` como `Regular` es el error crítico a evitar; derivar a `Revisión humana` ante duda es seguro). El prompt usa exclusivamente `guia_urgencia.md` (sin copiar ejemplos de `etiquetas.csv`), asume que una persona siempre toma la decisión final y mantiene los nombres propios sin ocultar para no borrar términos médicos o nombres de síndromes.
+     - **Etapa 4 — Red de seguridad y exportación:** aplica reglas deterministas sobre cada propuesta antes de escribir los archivos de salida, bajo cinco supuestos y decisiones:
+       - *Señales de alarma (lista fija) con filtro de negación literal:* busca coincidencias de una lista acotada de síntomas críticos (dolor torácico, disnea, riesgo suicida, sangrado activo, déficit neurológico, etc.). Si hay coincidencia y el modelo propuso `Regular`, la escala a `Revisión humana`, salvo que en los 45 caracteres previos de la misma cláusula aparezca una negación de otra lista fija (*"sin"*, *"niega"*, *"no presenta"*, etc.). No comprende lenguaje: si un síntoma o una forma de negarlo no está en esas listas, la respuesta del modelo no cambia.
+       - *Umbral de confianza (`0.70`):* cualquier propuesta con `confianza < 0.70` pasa a `Revisión humana` indicando el motivo. Se asume una confianza bien calibrada; modelos sobreconfiados pueden no activar esta regla.
+       - *Explicación `<= 30` palabras y anclada al texto:* si no comparte ninguna palabra clínica (≥4 letras, excluyendo *stopwords*) con la derivación, añade un extracto literal breve antes de recortar para conservar respaldo textual.
+       - *Doble filtro PII y marca única:* vuelve a aplicar el filtro de Etapa 2 sobre `explicacion` y garantiza que `[Respaldo]` aparezca una sola vez cuando respondió la regla de emergencia.
+       - *Separación de contrato y auditoría:* `salida.csv` mantiene exactamente 5 columnas fijas; toda la trazabilidad (proveedor, PII ocultado, guardrails disparados, tokens y costo estimado) se guarda aparte en `audit.json`.
+   - *Modelo de priorización y supuestos:* se diseñó bajo riesgo clínico asimétrico (dejar un caso `Urgente` como `Regular` es el error crítico a evitar; derivar a `Revisión humana` ante duda es seguro). El prompt usa exclusivamente `guia_urgencia.md` (sin copiar ejemplos de `etiquetas.csv`) y asume que una persona siempre toma la decisión final.
 
 2. **Cómo se validaron los casos límite**
     
@@ -22,7 +31,7 @@
    - **Síntomas negados, contradicciones clínicas y límite de 30 palabras (CA1 y CA3):** como `qwen3.5:4b` rara vez falla en todos estos bordes a la vez, se usaron clasificadores simulados (*mocks*) que devuelven errores deliberados —marcar `"vómitos con sangre"` como `Regular`, entregar `confianza = 0.55` o generar textos de >35 palabras sin citar la fuente— verificando que la red de seguridad los escale a `Revisión humana` y recorte a `<= 30` palabras conservando la cita. En paralelo, se pasaron frases con negación (*"sin dolor de pecho"*, *"sin sangrado"*, *"sin ideas de hacerse daño"*) comprobando que el detector devuelva cero falsas alarmas.
 
    **Nivel 2 — Evaluación real con `qwen3.5:4b`:**
-   - **Validación clínica con `etiquetas.csv` y corrida completa (CA1 y CA5):** se separaron primero las **40 derivaciones con respuesta conocida** y se evaluó la salida real de Ollama con `triage-ai evaluate` (matrices de confusión y listado de discrepancias), confirmando **`0` urgentes clasificadas como `Regular` (8/8 detectadas)**; luego se procesaron las **120 derivaciones** revisando `salida_ollama_final.csv` y `audit_ollama_final.json` para confirmar formato de 5 columnas, ocultar las 10 filas con PII y mantener todas las explicaciones bajo 30 palabras.
+   - **Validación clínica con `etiquetas.csv` y corrida completa (CA1 y CA5):** se separaron primero las **40 derivaciones con respuesta conocida** y se evaluó la salida real de Ollama con `triage-ai evaluate` (matrices de confusión y listado de discrepancias), confirmando **`0` urgentes clasificadas como `Regular` (8/8 detectadas)**; luego se procesaron las **120 derivaciones** revisando `salida.csv` y `audit.json` para confirmar formato de 5 columnas, ocultar las 10 filas con PII y mantener todas las explicaciones bajo 30 palabras.
 
 3. **Qué herramientas de IA usé y qué corregí manualmente:**
    - *Herramientas de IA:* **Ollama (`qwen3.5:4b`)** como clasificador local dentro del producto, y **Antigravity (agente de desarrollo con IA)** como asistente para construir el sistema. Las decisiones de diseño, el criterio clínico y la validación de resultados fueron míos; el agente propuso, implementó y revisó.
@@ -35,7 +44,7 @@
    - *Qué detecté y corregí a partir de mis pruebas manuales:*
      - **Timeouts y JSON vacío con `qwen3.5:4b`:** en las primeras pruebas locales el modo `thinking` consumía los tokens de salida antes de escribir el JSON; lo corregí ajustando el timeout a `60 s` y dejando `think=False`.
      - **Desvío en el formato de confianza:** el modelo devolvió `confianza: 95` (`0–100`) en vez de `0.95` (`0–1`), lo que rompía la validación; se corrigió normalizando esa escala y precisando la instrucción en el prompt.
-     - **Simplificación a una solución 100 % local:** el plan original incluía una API externa (Gemini) como primera opción y Ollama como respaldo; decidí eliminarla y su código asociado para dejar una arquitectura más limpia, privada y sin dependencias en la nube.
+     - **Simplificación a una solución 100 % local:** el plan original incluía una API externa como primera opción y Ollama como respaldo; decidí eliminarla y su código asociado para dejar una arquitectura más limpia, privada y sin dependencias en la nube.
      - **Revisión clínica de errores, sobreconfianza y costos:** inspeccioné manualmente las matrices de confusión para explicar por qué el modelo confunde especialidades en textos vagos o de control (`DER-057`, `DER-059`, `DER-106`), detecté que el `0 %` en `Revisión humana` proviene de la sobreconfianza del modelo (`0.92–0.98`), y agregué el conteo de tokens de entrada/salida para estimar el costo equivalente en API comercial (`~$0.012 USD` en las 40 evaluadas; `$0` real en local).
      - **Documentación:** el README lo fui afinando yo con el agente, pidiendo lenguaje menos técnico y explicaciones donde un revisor no entendería (por ejemplo, qué significa `[Respaldo]`).
 
@@ -43,7 +52,7 @@
 
 ## 2. Resultados medidos y entregables
 
-> **Reporte completo del entregable:** El archivo [`resultados/eval_ollama_train.md`](resultados/eval_ollama_train.md) contiene la **tabla comparativa completa de resultados** (Componente IA vs. Regla simple), las matrices de confusión de ambos motores y el **listado íntegro de ejemplos de error** generados por `triage-ai evaluate` sobre las 40 derivaciones etiquetadas.
+> **Reporte completo del entregable:** El archivo [`resultados/eval_train.md`](resultados/eval_train.md) contiene la **tabla comparativa completa de resultados** (Componente IA vs. Regla simple), las matrices de confusión de ambos motores y el **listado íntegro de ejemplos de error** generados por `triage-ai evaluate` sobre las 40 derivaciones etiquetadas.
 
 ### 2.1 Resultados medidos (`qwen3.5:4b` local)
 
@@ -53,22 +62,24 @@ Evaluación reproducible sobre las 40 derivaciones etiquetadas (8 `Urgente`, 14 
 | :--- | :---: |
 | **Errores críticos (`Urgente -> Regular`)** | **0** |
 | **Recall seguro de Urgentes (`Urgente` o `Revisión humana`)** | **100.0 %** (8/8) |
-| **Especialidad Accuracy** | **85.0 %** |
+| **Especialidad Precision (Macro)** | **90.9 %** |
+| **Especialidad Recall (Macro)** | **88.2 %** |
 | **Especialidad Macro-F1** | **0.866** |
-| **Urgencia Accuracy** | **95.0 %** |
-| **Urgencia Macro-F1** | **0.957** |
+| **Urgencia Precision (Macro)** | **95.2 %** |
+| **Urgencia Recall (Macro)** | **92.9 %** |
+| **Urgencia Macro-F1** | **0.934** |
 | **Tasa `Revisión humana`** | **0.0 %** |
-| **Tokens de entrada / salida (40 casos)** | **`24,576` / `1,994`** |
-| **Costo real local / equivalente API estimado** | **`$0.00 USD`** / **`$0.012358 USD`** (`$0.000309` por derivación) |
+| **Tokens de entrada / salida (40 casos)** | **`25,353` / `2,743`** |
+| **Costo real local / equivalente API estimado** | **`$0.00 USD`** / **`$0.014463 USD`** (`$0.000362` por derivación) |
 
 #### Matriz de confusión — Tipo de derivación / Urgencia
 
 | Real \ Predicho | Urgente | Preferente | Regular | Revisión humana | **Total** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Urgente** | 8 | 0 | 0 | 0 | **8** |
-| **Preferente** | 0 | 12 | 2 | 0 | **14** |
+| **Preferente** | 0 | 11 | 3 | 0 | **14** |
 | **Regular** | 0 | 0 | 18 | 0 | **18** |
-| **Total** | **8** | **12** | **20** | **0** | **40** |
+| **Total** | **8** | **11** | **21** | **0** | **40** |
 
 #### Matriz de confusión — Especialidad
 
@@ -97,13 +108,20 @@ Evaluación reproducible sobre las 40 derivaciones etiquetadas (8 `Urgente`, 14 
    - *Texto clave:* *"Solicita certificado de aptitud para actividad física, sin síntomas. Se adjuntan los exámenes de laboratorio recientes, sin otros hallazgos relevantes para esta consulta."*
    - *Causa:* Al igual que en `DER-057`, el motivo de consulta es intrínsecamente ambiguo: el texto no menciona corazón, electrocardiograma ni antecedentes cardiovasculares, y en la práctica clínica un certificado de aptitud física en persona sana y asintomática suele emitirlo medicina general, medicina familiar o medicina del deporte (no necesariamente cardiología), por lo que clasificarlo en `Otra` es esperable frente a la falta de especificidad del texto.
 
+**Conclusiones generales tras revisar los errores:**
+
+- **Clasificación de especialidad:** se sospecha que los desvíos se explican por una descripción insuficiente en el prompt. Si bien se puede asumir que el modelo maneja asociaciones clinicas básicas (p. ej., *hipertensión* → `Cardiología`), por la clasificacion correcta de alguna afecciones descrita,  en controles estables (como `DER-059`) los envía a `Otra` aunque la etiqueta esperada siga siendo una especialidad (`Cardiología`). Bajo ese supuesto, precisar ese alcance en el prompt e instruir al modelo a elegir la especialidad más cercana a la afección descrita debería reducir estos errores.
+
+- **Clasificación de urgencia:** los 3 desvíos de `Preferente` a `Regular` (`DER-036`, `DER-038`, `DER-046`) evidencian un **conflicto en las definiciones de `guia_urgencia.md` entre `Preferente` y `Regular`**: frases como *"molestias leves"*, *"control de una condición estable"* y *"sin síntomas de alarma"* se solapan con cuadros que también tienen evolución o novedad clínica. En `DER-036`, *"dificultad leve"* choca con el crecimiento del bocio; en `DER-038` (*"pérdida progresiva"*) y `DER-046` (*"soplo nuevo"*), la ausencia de alarma vital lleva al modelo a saltar directo a `Regular`. Para resolver esa ambigüedad sin agregar reglas específicas del dataset, convendría explicitar un **orden jerárquico** en el prompt: descartar primero `Urgente`, luego `Preferente` (progresión, cambio o hallazgo nuevo) y solo por descarte asignar `Regular`.
+
+
 ### 2.2 Archivos entregados en `resultados/`
 
-- [`resultados/eval_ollama_train.md`](resultados/eval_ollama_train.md): **entregable de evaluación** generado por `triage-ai evaluate`, con la tabla comparativa completa (Componente IA vs. Regla simple), consumo de tokens, matrices de confusión y todos los ejemplos de error sobre las 40 derivaciones etiquetadas.
-- [`resultados/salida_ollama_final.csv`](resultados/salida_ollama_final.csv): predicciones finales (5 columnas oficiales) para las 120 derivaciones de `derivaciones.csv`.
-- [`resultados/audit_ollama_final.json`](resultados/audit_ollama_final.json): trazabilidad (proveedor, PII ocultado, guardrails, tokens y costo estimado) de las 120 derivaciones.
-- [`resultados/salida_ollama_train.csv`](resultados/salida_ollama_train.csv): predicciones (5 columnas) para las 40 derivaciones con etiqueta oficial.
-- [`resultados/audit_ollama_train.json`](resultados/audit_ollama_train.json): trazabilidad de las 40 derivaciones etiquetadas.
+- [`resultados/eval_train.md`](resultados/eval_train.md): **entregable de evaluación** generado por `triage-ai evaluate`, con la tabla comparativa completa (Componente IA vs. Regla simple), consumo de tokens, matrices de confusión y todos los ejemplos de error sobre las 40 derivaciones etiquetadas.
+- [`resultados/salida.csv`](resultados/salida.csv): predicciones finales (5 columnas oficiales) para las 120 derivaciones de `derivaciones.csv`.
+- [`resultados/audit.json`](resultados/audit.json): trazabilidad (proveedor, PII ocultado, guardrails, tokens y costo estimado) de las 120 derivaciones.
+- [`resultados/salida_train.csv`](resultados/salida_train.csv): predicciones (5 columnas) para las 40 derivaciones con etiqueta oficial.
+- [`resultados/audit_train.json`](resultados/audit_train.json): trazabilidad de las 40 derivaciones etiquetadas.
 
 ---
 

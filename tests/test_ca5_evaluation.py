@@ -36,8 +36,12 @@ def test_evaluate_metrics_and_critical_error_detection() -> None:
     assert report.urgent_total == 2
     assert report.critical_errors == 1
     assert report.safe_urgent_recall == pytest.approx(0.5)
-    assert report.specialty_accuracy == pytest.approx(0.75)
-    assert report.urgency_accuracy == pytest.approx(0.5)
+    # Specialty classes in y_true: Cardiología (tp=2,fp=0,fn=0), Dermatología (tp=1,fp=0,fn=0), Otra (tp=0,fp=0,fn=1)
+    assert report.specialty_macro_precision == pytest.approx(2 / 3)
+    assert report.specialty_macro_recall == pytest.approx(2 / 3)
+    # Urgency classes in y_true: Preferente (tp=1,fp=0,fn=0), Regular (tp=1,fp=1,fn=0), Urgente (tp=0,fp=0,fn=2)
+    assert report.urgency_macro_precision == pytest.approx(0.5)
+    assert report.urgency_macro_recall == pytest.approx(2 / 3)
     assert report.human_review_rate == pytest.approx(0.25)
     assert 0.0 <= report.specialty_macro_f1 <= 1.0
     assert 0.0 <= report.urgency_macro_f1 <= 1.0
@@ -121,7 +125,11 @@ def test_cli_evaluate_outputs_comparison_and_errors(
     out = capsys.readouterr().out
     assert "Errores críticos (Urgente -> Regular)" in out
     assert "Recall seguro de Urgentes" in out
+    assert "Especialidad Precision (Macro)" in out
+    assert "Especialidad Recall (Macro)" in out
     assert "Especialidad Macro-F1" in out
+    assert "Urgencia Precision (Macro)" in out
+    assert "Urgencia Recall (Macro)" in out
     assert "Urgencia Macro-F1" in out
     assert "Tasa Revisión humana" in out
     assert "Tokens de entrada totales" in out

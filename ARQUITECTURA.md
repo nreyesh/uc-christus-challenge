@@ -50,7 +50,7 @@ flowchart TD
 
 6. **Evaluador de desempeño clínico (`triage_ai/evaluation/`):**
    - *Qué hace:* Compara las predicciones contra las 40 derivaciones con respuesta oficial, generando métricas, matrices de confusión y el listado de errores.
-   - *Por qué se eligieron estas métricas:* En triage clínico equivocarse no cuesta lo mismo en todas las direcciones: dejar un caso **Urgente** como **Regular** pone en riesgo al paciente, mientras que enviarlo a **Revisión humana** es seguro. Por eso priorizamos tener **`0` errores críticos (`Urgente -> Regular`)** y medir cuántas urgencias quedan cubiertas de forma segura, complementándolo con *Accuracy* y *Macro-F1* para ver el acierto global en todas las especialidades y niveles.
+   - *Por qué se eligieron estas métricas:* En triage clínico equivocarse no cuesta lo mismo en todas las direcciones: dejar un caso **Urgente** como **Regular** pone en riesgo al paciente, mientras que enviarlo a **Revisión humana** es seguro. Por eso priorizamos tener **`0` errores críticos (`Urgente -> Regular`)** y medir cuántas urgencias quedan cubiertas de forma segura, complementándolo con *Precision (Macro)*, *Recall (Macro)* y *Macro-F1* para evaluar el desempeño equilibrado en todas las especialidades y niveles.
 
 ---
 

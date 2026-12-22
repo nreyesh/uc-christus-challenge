@@ -37,9 +37,11 @@ class EvaluationReport(BaseModel):
     urgent_total: int
     critical_errors: int
     safe_urgent_recall: float
-    specialty_accuracy: float
+    specialty_macro_precision: float
+    specialty_macro_recall: float
     specialty_macro_f1: float
-    urgency_accuracy: float
+    urgency_macro_precision: float
+    urgency_macro_recall: float
     urgency_macro_f1: float
     human_review_rate: float
     urgency_matrix: ConfusionMatrix
@@ -89,10 +91,12 @@ def format_confusion_matrix(title: str, matrix: ConfusionMatrix) -> str:
     return "\n".join(lines)
 
 
-def _macro_f1(y_true: list[str], y_pred: list[str]) -> float:
+def _macro_prf(y_true: list[str], y_pred: list[str]) -> tuple[float, float, float]:
     classes = sorted(set(y_true))
     if not classes:
-        return 0.0
+        return 0.0, 0.0, 0.0
+    precisions: list[float] = []
+    recalls: list[float] = []
     f1_scores: list[float] = []
     for cls in classes:
         tp = sum(
@@ -104,9 +108,12 @@ def _macro_f1(y_true: list[str], y_pred: list[str]) -> float:
         fn = sum(
             1 for t, p in zip(y_true, y_pred, strict=True) if t == cls and p != cls
         )
+        precisions.append((tp / (tp + fp)) if (tp + fp) > 0 else 0.0)
+        recalls.append((tp / (tp + fn)) if (tp + fn) > 0 else 0.0)
         denom = 2 * tp + fp + fn
         f1_scores.append((2 * tp / denom) if denom > 0 else 0.0)
-    return sum(f1_scores) / len(classes)
+    n = len(classes)
+    return sum(precisions) / n, sum(recalls) / n, sum(f1_scores) / n
 
 
 def load_labels(path: Path) -> dict[str, tuple[str, str]]:
@@ -157,10 +164,8 @@ def evaluate_predictions(
     )
     safe_urgent_recall = (safe_urgent / urgent_total) if urgent_total > 0 else 1.0
 
-    spec_acc = (
-        sum(1 for t, p in zip(spec_true, spec_pred, strict=True) if t == p) / total
-    )
-    urg_acc = sum(1 for t, p in zip(urg_true, urg_pred, strict=True) if t == p) / total
+    spec_prec, spec_rec, spec_f1 = _macro_prf(spec_true, spec_pred)
+    urg_prec, urg_rec, urg_f1 = _macro_prf(urg_true, urg_pred)
     human_review_rate = sum(1 for p in urg_pred if p == "Revisión humana") / total
 
     errors: list[dict[str, str]] = []
@@ -215,10 +220,12 @@ def evaluate_predictions(
         urgent_total=urgent_total,
         critical_errors=critical_errors,
         safe_urgent_recall=safe_urgent_recall,
-        specialty_accuracy=spec_acc,
-        specialty_macro_f1=_macro_f1(spec_true, spec_pred),
-        urgency_accuracy=urg_acc,
-        urgency_macro_f1=_macro_f1(urg_true, urg_pred),
+        specialty_macro_precision=spec_prec,
+        specialty_macro_recall=spec_rec,
+        specialty_macro_f1=spec_f1,
+        urgency_macro_precision=urg_prec,
+        urgency_macro_recall=urg_rec,
+        urgency_macro_f1=urg_f1,
         human_review_rate=human_review_rate,
         urgency_matrix=urgency_matrix,
         specialty_matrix=specialty_matrix,
@@ -242,9 +249,11 @@ def format_comparison_report(
         "| :--- | :---: | :---: |",
         f"| Errores críticos (Urgente -> Regular) | {ai_report.critical_errors} | {rules_report.critical_errors} |",
         f"| Recall seguro de Urgentes (Urgente o Revisión humana) | {ai_report.safe_urgent_recall:.1%} | {rules_report.safe_urgent_recall:.1%} |",
-        f"| Especialidad Accuracy | {ai_report.specialty_accuracy:.1%} | {rules_report.specialty_accuracy:.1%} |",
+        f"| Especialidad Precision (Macro) | {ai_report.specialty_macro_precision:.1%} | {rules_report.specialty_macro_precision:.1%} |",
+        f"| Especialidad Recall (Macro) | {ai_report.specialty_macro_recall:.1%} | {rules_report.specialty_macro_recall:.1%} |",
         f"| Especialidad Macro-F1 | {ai_report.specialty_macro_f1:.3f} | {rules_report.specialty_macro_f1:.3f} |",
-        f"| Urgencia Accuracy | {ai_report.urgency_accuracy:.1%} | {rules_report.urgency_accuracy:.1%} |",
+        f"| Urgencia Precision (Macro) | {ai_report.urgency_macro_precision:.1%} | {rules_report.urgency_macro_precision:.1%} |",
+        f"| Urgencia Recall (Macro) | {ai_report.urgency_macro_recall:.1%} | {rules_report.urgency_macro_recall:.1%} |",
         f"| Urgencia Macro-F1 | {ai_report.urgency_macro_f1:.3f} | {rules_report.urgency_macro_f1:.3f} |",
         f"| Tasa Revisión humana | {ai_report.human_review_rate:.1%} | {rules_report.human_review_rate:.1%} |",
         f"| Tokens de entrada totales | {ai_report.total_input_tokens} | {rules_report.total_input_tokens} |",

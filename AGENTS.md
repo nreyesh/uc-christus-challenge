@@ -60,7 +60,7 @@ tests/               # Pruebas unitarias y de aceptación mapeadas a CA1–CA5
 - **Evaluación sin data leakage (R5 / CA5):**
   - `problema-6/06_derivaciones/` es **solo lectura**.
   - Nunca copiar casos ni etiquetas de `etiquetas.csv` dentro de prompts, reglas ni guardrails; usar solo `guia_urgencia.md` y conocimiento clínico general.
-  - Métricas obligatorias: errores críticos `Urgente -> Regular` (meta `0`), Recall seguro de Urgentes (`Urgente` o `Revisión humana`), Accuracy/Macro-F1 (Especialidad y Urgencia), tasa de `Revisión humana`, matrices de confusión (Urgencia y Especialidad) con totales por fila y por columna, y top errores explicados.
+  - Métricas obligatorias: errores críticos `Urgente -> Regular` (meta `0`), Recall seguro de Urgentes (`Urgente` o `Revisión humana`), Precision (Macro), Recall (Macro) y Macro-F1 (Especialidad y Urgencia), tasa de `Revisión humana`, matrices de confusión (Urgencia y Especialidad) con totales por fila y por columna, y top errores explicados.
 
 ## Convenciones y reglas de trabajo
 

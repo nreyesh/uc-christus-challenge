@@ -4,9 +4,11 @@ Evaluación sobre 40 derivaciones etiquetadas (8 Urgentes)
 | :--- | :---: | :---: |
 | Errores críticos (Urgente -> Regular) | 0 | 2 |
 | Recall seguro de Urgentes (Urgente o Revisión humana) | 100.0% | 62.5% |
-| Especialidad Accuracy | 85.0% | 85.0% |
+| Especialidad Precision (Macro) | 90.9% | 88.7% |
+| Especialidad Recall (Macro) | 88.2% | 84.2% |
 | Especialidad Macro-F1 | 0.866 | 0.844 |
-| Urgencia Accuracy | 92.5% | 62.5% |
+| Urgencia Precision (Macro) | 95.2% | 63.2% |
+| Urgencia Recall (Macro) | 92.9% | 60.5% |
 | Urgencia Macro-F1 | 0.934 | 0.593 |
 | Tasa Revisión humana | 0.0% | 0.0% |
 | Tokens de entrada totales | 25353 | 0 |
